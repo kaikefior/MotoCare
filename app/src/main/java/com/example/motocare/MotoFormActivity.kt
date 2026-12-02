@@ -44,6 +44,7 @@ class MotoFormActivity : AppCompatActivity() {
     }
 
     private fun carregar(preencher: Boolean) {
+        // Busca a moto no banco e preenche os campos quando o formulário é de edição.
         ocupado(true)
         lifecycleScope.launch {
             try {
@@ -67,6 +68,7 @@ class MotoFormActivity : AppCompatActivity() {
         }
     }
 
+    // FORMULÁRIO DA MOTO: valida os campos e exibe os erros na tela.
     private fun salvar() {
         val marca = binding.etMarca.text.toString().trim()
         val modelo = binding.etModelo.text.toString().trim()
@@ -115,6 +117,7 @@ class MotoFormActivity : AppCompatActivity() {
     }
 
     private fun ocupado(ativo: Boolean) {
+        // Evita novas alterações enquanto uma operação do banco está em andamento.
         binding.progress.isVisible = ativo
         binding.btnSalvarMoto.isEnabled = !ativo
         listOf(binding.etMarca, binding.etModelo, binding.etAno, binding.etQuilometragem, binding.etPlaca)

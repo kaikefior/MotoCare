@@ -9,6 +9,7 @@ import androidx.room.AutoMigration
 import com.example.motocare.model.Abastecimento
 import com.example.motocare.model.Manutencao
 
+// BANCO ROOM: tabelas do app, versão atual e migrações do banco.
 @Database(
     entities = [Moto::class, Abastecimento::class, Manutencao::class],
     version = 4,

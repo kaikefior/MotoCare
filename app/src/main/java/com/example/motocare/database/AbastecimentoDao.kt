@@ -9,7 +9,9 @@ import com.example.motocare.model.Abastecimento
 import kotlinx.coroutines.flow.Flow
 
 @Dao
+// DAO: grava, consulta, atualiza e exclui abastecimentos.
 interface AbastecimentosDao {
+    // Consultas e operações de persistência do histórico de abastecimentos.
     
     @Insert
     suspend fun inserir(abastecimento: Abastecimento): Long
@@ -38,4 +40,3 @@ interface AbastecimentosDao {
     @Delete
     suspend fun excluir(abastecimento: Abastecimento): Int
 }
-    

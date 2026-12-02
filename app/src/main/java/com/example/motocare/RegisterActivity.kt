@@ -21,6 +21,7 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Prepara a tela de cadastro e conecta os botões às ações.
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityRegisterBinding.inflate(layoutInflater)
@@ -31,6 +32,7 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun cadastrar() {
+        // Valida nome, e-mail e senha; verifica duplicidade e grava o novo usuário.
         val nome = binding.etRegNome.text.toString().trim()
         val email = binding.etRegEmail.text.toString().trim().lowercase(Locale.ROOT)
         val senha = binding.etRegPassword.text.toString()

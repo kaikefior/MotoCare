@@ -9,7 +9,9 @@ import com.example.motocare.model.Manutencao
 import kotlinx.coroutines.flow.Flow
 
 @Dao
+// DAO: grava, consulta, atualiza e exclui manutenções.
 interface ManutencaoDao {
+    // Consultas e operações de persistência do histórico de manutenções.
     @Insert
     suspend fun inserir(manutencao: Manutencao): Long
 

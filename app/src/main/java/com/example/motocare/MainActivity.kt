@@ -23,6 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var session: SessionManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Configura a tela de login ou encaminha quem já está conectado para a lista.
         super.onCreate(savedInstanceState)
         session = SessionManager(this)
         if (session.usuarioId != null) {
@@ -40,6 +41,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun entrar() {
+        // Confere os campos, autentica no SQLite e inicia uma sessão válida.
         val email = binding.etEmail.text.toString().trim().lowercase(Locale.ROOT)
         val senha = binding.etPassword.text.toString()
         if (email.isBlank() || senha.isBlank()) {
@@ -81,6 +83,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun abrirMotos() {
+        // Abre a tela principal depois da autenticação.
         startActivity(Intent(this, MotoListActivity::class.java))
         finish()
     }

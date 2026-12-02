@@ -62,6 +62,7 @@ class AbastecimentoFormActivity : AppCompatActivity() {
     }
 
     private fun carregar(preencher: Boolean) {
+        // Carrega a moto e, ao editar, recupera os dados do abastecimento existente.
         ocupado(true)
         lifecycleScope.launch {
             try {
@@ -94,6 +95,7 @@ class AbastecimentoFormActivity : AppCompatActivity() {
     }
 
     private fun escolherData() {
+        // Abre o seletor de data e atualiza a data do registro.
         val partes = dataRegistro.split("-").map { it.toInt() }
         DatePickerDialog(this, { _, ano, mes, dia ->
             dataRegistro = String.format(Locale.US, "%04d-%02d-%02d", ano, mes + 1, dia)
@@ -103,11 +105,12 @@ class AbastecimentoFormActivity : AppCompatActivity() {
         }.show()
     }
 
-    // Aceita vírgula ou ponto como separador decimal.
+    // Converte valores decimais aceitando vírgula ou ponto.
     private fun numero(texto: CharSequence?): Double? =
         texto?.toString()?.trim()?.replace(',', '.')?.toDoubleOrNull()
             ?.takeIf { it.isFinite() && it > 0 }
 
+    // CÁLCULO: total do abastecimento = litros × preço por litro.
     private fun calcularTotal() {
         val litros = numero(binding.etLitros.text)
         val preco = numero(binding.etPreco.text)
@@ -154,6 +157,7 @@ class AbastecimentoFormActivity : AppCompatActivity() {
     }
 
     private fun excluir() {
+        // Remove o abastecimento selecionado, verificando moto e registro na transação.
         ocupado(true)
         lifecycleScope.launch {
             try {
@@ -176,12 +180,14 @@ class AbastecimentoFormActivity : AppCompatActivity() {
     }
 
     private fun ocupado(ativo: Boolean) {
+        // Desativa os controles enquanto salva ou exclui um abastecimento.
         binding.btnSalvar.isEnabled = !ativo
         binding.btnExcluir.isEnabled = !ativo
         listOf(binding.etData, binding.etKm, binding.etLitros, binding.etPreco).forEach { it.isEnabled = !ativo }
     }
 
     private fun mostrarErro(e: Exception) {
+        // Registra o erro técnico e informa a falha ao usuário.
         Log.e("MotoCare", "Falha no abastecimento", e)
         Toast.makeText(this, R.string.database_error, Toast.LENGTH_LONG).show()
     }

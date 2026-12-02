@@ -69,6 +69,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun carregar(preencher: Boolean) {
+        // Carrega a moto e os dados da manutenção quando o usuário está editando.
         ocupado(true)
         lifecycleScope.launch {
             try {
@@ -105,6 +106,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun escolherData() {
+        // Permite escolher a data em que a manutenção foi realizada.
         val partes = dataRegistro.split("-").map { it.toInt() }
         DatePickerDialog(this, { _, ano, mes, dia ->
             dataRegistro = String.format(Locale.US, "%04d-%02d-%02d", ano, mes + 1, dia)
@@ -115,6 +117,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun escolherProximaData() {
+        // Permite escolher a data prevista para a próxima manutenção.
         val partes = (proximaData ?: dataRegistro).split("-").map { it.toInt() }
         DatePickerDialog(this, { _, ano, mes, dia ->
             proximaData = String.format(Locale.US, "%04d-%02d-%02d", ano, mes + 1, dia)
@@ -123,11 +126,13 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun mostrarPrevisao() {
+        // Atualiza na tela o resumo do prazo previsto por data ou quilometragem.
         binding.etProximaData.setText(proximaData?.split("-")?.reversed()?.joinToString("/").orEmpty())
         binding.tilProximaData.isEndIconVisible = proximaData != null
         binding.cbPrevisaoConcluida.isVisible = proximaData != null || !binding.etProximaKm.text.isNullOrBlank()
     }
 
+    // VALIDAÇÃO E SALVAMENTO da manutenção.
     private fun salvar() {
         val km = binding.etKm.text.toString().trim().toIntOrNull()
         val servico = binding.etServico.text.toString().trim()
@@ -177,6 +182,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun excluir() {
+        // Exclui a manutenção selecionada após confirmar que ela pertence à moto.
         ocupado(true)
         lifecycleScope.launch {
             try {
@@ -199,6 +205,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun ocupado(ativo: Boolean) {
+        // Desativa os campos durante operações de salvamento e exclusão.
         binding.btnSalvar.isEnabled = !ativo
         binding.btnExcluir.isEnabled = !ativo
         binding.cbPrevisaoConcluida.isEnabled = !ativo
@@ -208,6 +215,7 @@ class ManutencaoFormActivity : AppCompatActivity() {
     }
 
     private fun mostrarErro(e: Exception) {
+        // Registra detalhes técnicos e apresenta uma mensagem de falha.
         Log.e("MotoCare", "Falha na manutenção", e)
         Toast.makeText(this, R.string.database_error, Toast.LENGTH_LONG).show()
     }

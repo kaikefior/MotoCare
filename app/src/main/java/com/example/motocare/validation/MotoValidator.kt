@@ -6,11 +6,14 @@ enum class CampoMoto { MARCA, MODELO, ANO, QUILOMETRAGEM, PLACA }
 enum class ErroMoto { OBRIGATORIO, ANO_INVALIDO, KM_INVALIDA, PLACA_INVALIDA }
 
 object MotoValidator {
+    // VALIDAÇÃO DA MOTO: regras para marca, modelo, ano, quilometragem e formato da placa.
     private val formatoPlaca = Regex("[A-Z]{3}([0-9]{4}|[0-9][A-Z][0-9]{2})")
 
+    // Remove espaços e hífen e padroniza a placa em letras maiúsculas.
     fun normalizarPlaca(placa: String): String =
         placa.trim().uppercase(Locale.ROOT).replace("-", "").replace(" ", "")
 
+    // Retorna um mapa com cada campo inválido e o tipo do erro encontrado.
     fun validar(
         marca: String,
         modelo: String,

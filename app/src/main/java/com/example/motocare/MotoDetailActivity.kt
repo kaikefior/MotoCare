@@ -45,6 +45,7 @@ class MotoDetailActivity : AppCompatActivity() {
     private val nfMoeda = NumberFormat.getCurrencyInstance(localeBR)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Observa moto e históricos; atualiza o painel quando os dados do Room mudam.
         super.onCreate(savedInstanceState)
         usuarioId = SessionManager(this).exigirUsuario(this) ?: return
         motoId = intent.getLongExtra(MotoFormActivity.EXTRA_MOTO_ID, 0L)
@@ -115,17 +116,20 @@ class MotoDetailActivity : AppCompatActivity() {
     }
 
     private fun editarMoto() {
+        // Abre o formulário da moto existente no modo de edição.
         startActivity(Intent(this, MotoFormActivity::class.java)
             .putExtra(MotoFormActivity.EXTRA_MOTO_ID, motoId))
     }
 
     private fun abrirAbastecimento(id: Long = 0L) {
+        // Abre o formulário para cadastrar ou editar um abastecimento.
         startActivity(Intent(this, AbastecimentoFormActivity::class.java)
             .putExtra(MotoFormActivity.EXTRA_MOTO_ID, motoId)
             .putExtra(AbastecimentoFormActivity.EXTRA_ABASTECIMENTO_ID, id))
     }
 
     private fun mostrarHistorico(historico: List<Abastecimento>) {
+        // Calcula o resumo e monta os cartões do histórico de abastecimentos.
         binding.tvResumoCombustivel.text = getString(R.string.fuel_summary,
             nfMoeda.format(historico.sumOf { it.valorTotal }), historico.sumOf { it.litros })
         binding.tvHistoricoVazio.isVisible = historico.isEmpty()
@@ -159,12 +163,14 @@ class MotoDetailActivity : AppCompatActivity() {
     }
 
     private fun abrirManutencao(id: Long = 0L) {
+        // Abre o formulário para cadastrar ou editar uma manutenção.
         startActivity(Intent(this, ManutencaoFormActivity::class.java)
             .putExtra(MotoFormActivity.EXTRA_MOTO_ID, motoId)
             .putExtra(ManutencaoFormActivity.EXTRA_MANUTENCAO_ID, id))
     }
 
     private fun mostrarManutencoes(historico: List<Manutencao>) {
+        // Calcula o resumo e monta os cartões do histórico de manutenções.
         val servicosTexto = resources.getQuantityString(R.plurals.maintenance_summary_services, historico.size, historico.size)
         binding.tvResumoManutencoes.text = getString(R.string.maintenance_summary_text,
             servicosTexto, nfMoeda.format(historico.sumOf { it.custo }))
@@ -203,6 +209,7 @@ class MotoDetailActivity : AppCompatActivity() {
         }
     }
 
+    // Formata os prazos previstos para exibição nos cartões.
     private fun prazoPrevisto(item: Manutencao): String = listOfNotNull(
         item.proximaData?.let { getString(R.string.schedule_date, it.split("-").reversed().joinToString("/")) },
         item.proximaQuilometragem?.let { getString(R.string.schedule_km, nfInteiro.format(it)) }
@@ -219,6 +226,7 @@ class MotoDetailActivity : AppCompatActivity() {
     }
 
     private fun mostrarPrevisoes(historico: List<Manutencao>, kmAtual: Int) {
+        // Filtra previsões pendentes, ordena por urgência e mostra o status.
         val calendario = Calendar.getInstance()
         val formato = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         val hoje = formato.format(calendario.time)
@@ -255,6 +263,7 @@ class MotoDetailActivity : AppCompatActivity() {
     }
 
     private fun confirmarExclusao() {
+        // Pede confirmação antes de remover a moto e seus dados associados.
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.delete_moto_title)
             .setMessage(R.string.delete_moto_message)
@@ -264,6 +273,7 @@ class MotoDetailActivity : AppCompatActivity() {
     }
 
     private fun excluir() {
+        // Exclui a moto do usuário atual e informa o resultado.
         lifecycleScope.launch {
             try {
                 if (motoDao.excluir(motoId, usuarioId) != 1) throw MotoNaoEncontradaException()

@@ -11,6 +11,7 @@ class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, "motocare.db", null, 1) {
 
     override fun onCreate(db: SQLiteDatabase) {
+        // Cria a tabela usada para armazenar contas de usuário.
         db.execSQL("""
             CREATE TABLE usuarios (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,6 +28,7 @@ class DatabaseHelper(context: Context) :
     }
 
     fun cadastrarUsuario(usuario: Usuario): Long {
+        // Insere um usuário e retorna o ID criado pelo SQLite.
         val values = ContentValues().apply {
             put("nome", usuario.nome)
             put("email", usuario.email)
@@ -36,6 +38,7 @@ class DatabaseHelper(context: Context) :
     }
 
     fun autenticarUsuario(email: String, senha: String): Usuario? {
+        // Procura credenciais válidas; retorna os dados ou null se não encontrar.
         readableDatabase.rawQuery(
             "SELECT * FROM usuarios WHERE email COLLATE NOCASE = ? AND senha = ?",
             arrayOf(email, senha)
@@ -51,6 +54,7 @@ class DatabaseHelper(context: Context) :
     }
 
     fun existeUsuario(email: String): Boolean {
+        // Verifica se o e-mail já está cadastrado, sem diferenciar maiúsculas.
         readableDatabase.rawQuery(
             "SELECT 1 FROM usuarios WHERE email COLLATE NOCASE = ? LIMIT 1",
             arrayOf(email)

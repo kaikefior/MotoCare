@@ -11,6 +11,7 @@ import com.example.motocare.ui.aplicarInsets
 
 class MotoListActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Exige uma sessão ativa, monta a tela e adiciona o fragmento da lista.
         super.onCreate(savedInstanceState)
         val session = SessionManager(this)
         if (session.exigirUsuario(this) == null) return

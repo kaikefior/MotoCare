@@ -14,6 +14,7 @@ class MotoNaoEncontradaException : IllegalStateException()
 // O Room gera as implementações das funções abstratas a partir das anotações.
 @Dao
 abstract class MotoDao {
+    // Consultas reativas da lista e dos detalhes; filtram os registros pelo usuário.
     @Query("SELECT * FROM motos WHERE usuarioId = :usuarioId ORDER BY marca COLLATE NOCASE, modelo COLLATE NOCASE, id DESC")
     abstract fun observarTodas(usuarioId: Long): Flow<List<Moto>>
 
@@ -37,10 +38,11 @@ abstract class MotoDao {
     @Query("DELETE FROM motos WHERE id = :id AND usuarioId = :usuarioId")
     abstract suspend fun excluir(id: Long, usuarioId: Long): Int
 
+    // Atualiza a quilometragem sem permitir que o valor armazenado diminua.
     @Query("UPDATE motos SET quilometragemAtual = MAX(quilometragemAtual, :km) WHERE id = :id AND usuarioId = :usuarioId")
     abstract suspend fun registrarQuilometragem(id: Long, usuarioId: Long, km: Int): Int
 
-    // A conferência da placa e a gravação acontecem juntas, em uma transação.
+    // Salva ou atualiza a moto; rejeita placas duplicadas dentro da transação.
     @Transaction
     open suspend fun salvar(moto: Moto): Long {
         require(moto.usuarioId > 0)

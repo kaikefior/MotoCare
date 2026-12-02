@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 
 class MotoListFragment : Fragment(R.layout.fragment_moto_list) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Configura a lista, observa os dados do usuário e liga os botões de navegação.
         val usuarioId = SessionManager(requireContext()).exigirUsuario(requireActivity()) ?: return
         val binding = FragmentMotoListBinding.bind(view)
         val motoDao = MotoCareDatabase.getInstance(requireContext()).motoDao()
