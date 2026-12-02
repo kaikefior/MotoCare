@@ -1,3 +1,4 @@
+// Esta atividade hospeda a tela com a lista de motos do usuário.
 package com.example.motocare
 
 import android.os.Bundle

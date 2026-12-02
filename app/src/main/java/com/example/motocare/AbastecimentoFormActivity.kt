@@ -1,3 +1,4 @@
+// Esta tela cadastra, edita e exclui abastecimentos de uma moto.
 package com.example.motocare
 
 import android.app.DatePickerDialog

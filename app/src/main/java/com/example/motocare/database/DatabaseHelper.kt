@@ -1,3 +1,4 @@
+// Esta classe cria e consulta no SQLite as contas dos usuários.
 package com.example.motocare.database
 
 import android.content.ContentValues

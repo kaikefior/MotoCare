@@ -1,3 +1,4 @@
+// Esta classe guarda, consulta e encerra a sessão do usuário.
 package com.example.motocare.session
 
 import android.app.Activity

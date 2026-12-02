@@ -1,3 +1,4 @@
+// Esta tela valida os dados e cadastra uma nova conta de usuário.
 package com.example.motocare
 
 import android.os.Bundle

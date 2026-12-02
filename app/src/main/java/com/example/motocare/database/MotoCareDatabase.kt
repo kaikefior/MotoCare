@@ -1,3 +1,4 @@
+// Esta classe configura o banco Room e fornece seus DAOs.
 package com.example.motocare.database
 
 import android.content.Context

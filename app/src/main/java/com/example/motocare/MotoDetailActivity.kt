@@ -1,3 +1,4 @@
+// Esta tela mostra os dados, gastos e históricos de uma moto.
 package com.example.motocare
 
 import android.content.Intent

@@ -1,3 +1,4 @@
+// Este DAO define as operações de banco para as manutenções.
 package com.example.motocare.database
 
 import androidx.room.Dao

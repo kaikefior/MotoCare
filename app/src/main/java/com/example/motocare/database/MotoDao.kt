@@ -1,3 +1,4 @@
+// Este DAO consulta e altera motos, incluindo regras de placa e quilometragem.
 package com.example.motocare.database
 
 import androidx.room.Dao

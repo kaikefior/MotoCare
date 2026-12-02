@@ -1,3 +1,4 @@
+// Este modelo representa os dados de uma moto cadastrada.
 package com.example.motocare.model
 
 import androidx.room.Entity

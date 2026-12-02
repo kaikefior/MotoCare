@@ -1,3 +1,4 @@
+// Este modelo representa um registro de abastecimento salvo no banco.
 package com.example.motocare.model
 
 import androidx.room.Entity

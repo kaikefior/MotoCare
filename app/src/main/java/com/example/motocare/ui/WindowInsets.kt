@@ -1,3 +1,4 @@
+// Esta função ajusta o espaçamento da tela às barras do sistema.
 package com.example.motocare.ui
 
 import android.view.View

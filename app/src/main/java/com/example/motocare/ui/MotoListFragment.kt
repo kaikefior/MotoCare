@@ -1,3 +1,4 @@
+// Este fragmento carrega e exibe a lista de motos do usuário.
 package com.example.motocare.ui
 
 import android.content.Intent

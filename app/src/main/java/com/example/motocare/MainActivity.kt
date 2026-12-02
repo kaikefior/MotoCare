@@ -1,3 +1,4 @@
+// Esta tela autentica o usuário e inicia a sessão no aplicativo.
 package com.example.motocare
 
 import android.content.Intent

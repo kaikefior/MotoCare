@@ -1,3 +1,4 @@
+// Este adaptador transforma os dados das motos em cartões na lista.
 package com.example.motocare.adapter
 
 import android.view.LayoutInflater

@@ -1,3 +1,4 @@
+// Este modelo representa uma manutenção e sua próxima previsão.
 package com.example.motocare.model
 
 import androidx.room.ColumnInfo

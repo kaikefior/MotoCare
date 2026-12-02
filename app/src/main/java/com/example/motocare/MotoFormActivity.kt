@@ -1,3 +1,4 @@
+// Esta tela cadastra e edita os dados de uma moto.
 package com.example.motocare
 
 import android.os.Bundle
